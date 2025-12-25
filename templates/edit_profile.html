@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - Secure Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="edit-profile-container">
+    <div class="edit-profile-card">
+        <div class="edit-profile-header">
+            <h1>✏️ Edit Profile</h1>
+            <p class="edit-profile-subtitle">Update your account information</p>
+        </div>
+
+        <form method="POST" class="edit-profile-form">
+            <div class="form-group">
+                <label for="full_name" class="form-label">Full Name:</label>
+                <input 
+                    type="text" 
+                    id="full_name" 
+                    name="full_name" 
+                    class="form-input" 
+                    value="{{ user['full_name'] }}" 
+                    required
+                    minlength="2"
+                    placeholder="Enter your full name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address:</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    class="form-input" 
+                    value="{{ user['email'] }}" 
+                    required
+                    placeholder="Enter your email address"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="username" class="form-label">Username:</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    class="form-input" 
+                    value="{{ user['username'] }}" 
+                    disabled
+                    placeholder="Username cannot be changed"
+                >
+                <small class="form-hint">Username cannot be changed</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-save">
+                    ✅ Save Changes
+                </button>
+                <a href="{{ url_for('profile') }}" class="btn btn-cancel">
+                    ❌ Cancel
+                </a>
+            </div>
+        </form>
+
+        <div class="edit-profile-info">
+            <h3>Important Information:</h3>
+            <ul>
+                <li>Your username cannot be changed</li>
+                <li>Email must be unique across all accounts</li>
+                <li>To change your password, visit your profile and click "Change Password"</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+    .edit-profile-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .edit-profile-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .edit-profile-header {
+        background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8c 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .edit-profile-header h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2rem;
+    }
+
+    .edit-profile-subtitle {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+
+    .edit-profile-form {
+        padding: 2rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        color: #1e3a5f;
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e8f0f7;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        box-sizing: border-box;
+    }
+
+    .form-input:focus {
+        outline: none;
+        border-color: #4a7ba7;
+        box-shadow: 0 0 0 3px rgba(74, 123, 167, 0.1);
+    }
+
+    .form-input:disabled {
+        background-color: #f9fbfd;
+        color: #7a8fa3;
+        cursor: not-allowed;
+    }
+
+    .form-hint {
+        display: block;
+        color: #7a8fa3;
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+    }
+
+    .form-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .form-actions .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        color: white;
+    }
+
+    .btn-save:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+    }
+
+    .btn-cancel {
+        background: #e8f0f7;
+        color: #1e3a5f;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background: #d4dfe8;
+    }
+
+    .edit-profile-info {
+        background: #f0f7ff;
+        padding: 1.5rem;
+        border-left: 4px solid #4a7ba7;
+        margin: 1.5rem;
+        border-radius: 6px;
+    }
+
+    .edit-profile-info h3 {
+        margin-top: 0;
+        color: #1e3a5f;
+    }
+
+    .edit-profile-info ul {
+        margin: 0;
+        padding-left: 1.5rem;
+        color: #2d3e50;
+    }
+
+    .edit-profile-info li {
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+        .edit-profile-container {
+            margin: 1rem auto;
+        }
+
+        .edit-profile-header {
+            padding: 1.5rem 1rem;
+        }
+
+        .edit-profile-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .edit-profile-form {
+            padding: 1.5rem 1rem;
+        }
+
+        .form-actions {
+            grid-template-columns: 1fr;
+        }
+
+        .edit-profile-info {
+            margin: 1rem;
+        }
+    }
+</style>
+{% endblock %}

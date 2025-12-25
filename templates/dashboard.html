@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Secure Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="dashboard-header">
+        <h1>Expense Dashboard</h1>
+        <a href="{{ url_for('add_expense') }}" class="btn btn-primary">+ Add New Expense</a>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Expenses</h3>
+            <p class="stat-value">€{{ "%.2f"|format(total_expenses) }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Entries</h3>
+            <p class="stat-value">{{ expenses|length }}</p>
+        </div>
+        {% if monthly_data %}
+            <div class="stat-card">
+                <h3>Current Month</h3>
+                <p class="stat-value">€{{ "%.2f"|format(monthly_data[monthly_data.keys()|list|last] if monthly_data else 0) }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if monthly_data %}
+    <div class="monthly-summary">
+        <h2>Monthly Summary</h2>
+        <div class="month-cards">
+            {% for month in monthly_data|dictsort(reverse=true) %}
+                <div class="month-card">
+                    <div class="month-header">
+                        <span class="month-label">{{ month[0] }}</span>
+                        <a href="{{ url_for('generate_pdf', year=month[0][:4], month=month[0][5:7]|int) }}" class="btn-pdf" title="Download PDF Report">📄</a>
+                    </div>
+                    <div class="month-amount">€{{ "%.2f"|format(month[1]) }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="expenses-section">
+        <h2>Recent Expenses</h2>
+        {% if expenses %}
+            <div class="table-responsive">
+                <table class="expenses-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>EUR Value</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for expense in expenses %}
+                            <tr>
+                                <td data-label="Date">{{ expense['date'] }}</td>
+                                <td data-label="Category">{{ expense['category'] }}</td>
+                                <td data-label="Description">{{ expense['description'] if expense['description'] else '-' }}</td>
+                                <td data-label="Amount">{{ expense['amount'] }} {{ expense['currency'] }}</td>
+                                <td data-label="EUR Value" class="eur-value">
+                                    {% if expense['currency'] == 'EUR' %}
+                                        €{{ "%.2f"|format(expense['amount']) }}
+                                    {% else %}
+                                        €{{ "%.2f"|format(expense['amount'] / 1.08 if expense['currency'] == 'USD' else (expense['amount'] / 0.84 if expense['currency'] == 'GBP' else (expense['amount'] / 89.50 if expense['currency'] == 'INR' else (expense['amount'] / 299.50)))) }}
+                                    {% endif %}
+                                </td>
+                                <td data-label="Action">
+                                    <a href="{{ url_for('delete_expense', expense_id=expense['id']) }}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?');">Delete</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No expenses yet. <a href="{{ url_for('add_expense') }}">Add your first expense</a></p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Secure Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>Register</h1>
+        <p class="auth-subtitle">Create your account to start tracking expenses</p>
+
+        <form method="POST" class="form" novalidate>
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input 
+                    type="text" 
+                    id="full_name" 
+                    name="full_name" 
+                    required 
+                    placeholder="John Doe"
+                    minlength="2"
+                    maxlength="100"
+                    class="form-control"
+                >
+                <small class="form-text text-muted">2-100 characters</small>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    required 
+                    placeholder="johndoe"
+                    minlength="3"
+                    maxlength="50"
+                    autocomplete="username"
+                    class="form-control"
+                >
+                <small class="form-text text-muted">3-50 characters, lowercase letters and numbers only</small>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required 
+                    placeholder="john@example.com"
+                    maxlength="100"
+                    autocomplete="email"
+                    class="form-control"
+                >
+                <small class="form-text text-muted">Valid email address required</small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required 
+                    placeholder="Minimum 6 characters"
+                    minlength="6"
+                    maxlength="100"
+                    autocomplete="new-password"
+                    class="form-control"
+                >
+                <small class="form-text text-muted">At least 6 characters, mix of uppercase, lowercase, and numbers recommended</small>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="confirm_password" 
+                    name="confirm_password" 
+                    required 
+                    placeholder="Re-enter your password"
+                    minlength="6"
+                    maxlength="100"
+                    autocomplete="new-password"
+                    class="form-control"
+                >
+                <small class="form-text text-muted">Must match the password above</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+        </form>
+
+        <div class="auth-links">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    form.addEventListener('submit', function(e) {
+        const fullName = document.getElementById('full_name').value.trim();
+        const username = document.getElementById('username').value.trim().toLowerCase();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        
+        let errors = [];
+        
+        // Validate full name
+        if (!fullName || fullName.length < 2) {
+            errors.push('Full name must be at least 2 characters');
+        }
+        
+        // Validate username
+        if (!username || username.length < 3) {
+            errors.push('Username must be at least 3 characters');
+        }
+        
+        // Validate email
+        if (!email || !email.includes('@')) {
+            errors.push('Valid email is required');
+        }
+        
+        // Validate password
+        if (!password || password.length < 6) {
+            errors.push('Password must be at least 6 characters');
+        }
+        
+        // Validate password match
+        if (password !== confirmPassword) {
+            errors.push('Passwords do not match');
+        }
+        
+        if (errors.length > 0) {
+            e.preventDefault();
+            alert(errors.join('\n'));
+        }
+    });
+});
+</script>
+{% endblock %}

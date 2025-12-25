@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Secure Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <h1>👤 My Profile</h1>
+            <p class="profile-subtitle">View and manage your account information</p>
+        </div>
+
+        <div class="profile-info">
+            <div class="info-section">
+                <h2>Account Information</h2>
+                
+                <div class="info-item">
+                    <label>Full Name:</label>
+                    <p>{{ user['full_name'] }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Username:</label>
+                    <p>{{ user['username'] }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Email:</label>
+                    <p>{{ user['email'] }}</p>
+                </div>
+
+                <div class="info-item">
+                    <label>Member Since:</label>
+                    <p>{{ user['created_at'][:10] }}</p>
+                </div>
+            </div>
+
+            <div class="profile-actions">
+                <h2>Account Actions</h2>
+                
+                <div class="action-buttons">
+                    <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">
+                        ✏️ Edit Profile
+                    </a>
+                    
+                    <a href="{{ url_for('change_password') }}" class="btn btn-warning">
+                        🔒 Change Password
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-footer">
+            <p>Need help? Contact support or <a href="{{ url_for('dashboard') }}">return to dashboard</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .profile-container {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+
+    .profile-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #1e3a5f 0%, #2d5a8c 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .profile-header h1 {
+        margin: 0 0 0.5rem 0;
+        font-size: 2rem;
+    }
+
+    .profile-subtitle {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+
+    .profile-info {
+        padding: 2rem;
+    }
+
+    .info-section {
+        margin-bottom: 2rem;
+    }
+
+    .info-section h2 {
+        font-size: 1.2rem;
+        color: #1e3a5f;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #e8f0f7;
+        padding-bottom: 0.5rem;
+    }
+
+    .info-item {
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: #f9fbfd;
+        border-left: 4px solid #4a7ba7;
+        border-radius: 4px;
+    }
+
+    .info-item label {
+        display: block;
+        font-weight: 600;
+        color: #1e3a5f;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .info-item p {
+        margin: 0;
+        color: #2d3e50;
+        font-size: 1rem;
+    }
+
+    .profile-actions {
+        margin-top: 2rem;
+    }
+
+    .profile-actions h2 {
+        font-size: 1.2rem;
+        color: #1e3a5f;
+        margin-bottom: 1.5rem;
+        border-bottom: 2px solid #e8f0f7;
+        padding-bottom: 0.5rem;
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .action-buttons .btn {
+        padding: 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #4a7ba7 0%, #2d5a8c 100%);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(42, 90, 140, 0.3);
+    }
+
+    .btn-warning {
+        background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        color: white;
+    }
+
+    .btn-warning:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+    }
+
+    .profile-footer {
+        background: #f9fbfd;
+        padding: 1.5rem;
+        text-align: center;
+        border-top: 1px solid #e8f0f7;
+        color: #7a8fa3;
+        font-size: 0.9rem;
+    }
+
+    .profile-footer a {
+        color: #4a7ba7;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .profile-footer a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .profile-container {
+            margin: 1rem auto;
+        }
+
+        .profile-header {
+            padding: 1.5rem 1rem;
+        }
+
+        .profile-header h1 {
+            font-size: 1.5rem;
+        }
+
+        .profile-info {
+            padding: 1.5rem 1rem;
+        }
+
+        .action-buttons {
+            grid-template-columns: 1fr;
+        }
+
+        .info-item {
+            padding: 0.75rem;
+        }
+    }
+</style>
+{% endblock %}
